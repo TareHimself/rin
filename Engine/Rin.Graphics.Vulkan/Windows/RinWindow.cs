@@ -228,6 +228,11 @@ public class RinWindow : IWindow
         return Native.platformWindowGetSize(_handle);
     }
 
+    public float GetScale()
+    {
+        return Native.platformWindowGetScale(_handle);
+    }
+
     public IWindow CreateChild(string name, in Extent2D extent, WindowFlags flags = WindowFlags.Visible)
     {
         var child = IGraphicsModule.Get().CreateWindow(name, extent, flags, this);

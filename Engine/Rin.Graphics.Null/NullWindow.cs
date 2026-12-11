@@ -60,6 +60,11 @@ internal sealed class NullWindow(string name, Extent2D extent, IWindow? parent) 
         return _size;
     }
 
+    public float GetScale()
+    {
+        return 1f;
+    }
+
     public IWindow CreateChild(string childName, in Extent2D childExtent, WindowFlags flags = WindowFlags.Visible)
     {
         return new NullWindow(childName, childExtent, this);

@@ -4,7 +4,11 @@ using Rin.Core.Shared.Math;
 
 namespace Rin.Core.Views.Graphics;
 
-public class SurfaceContext(in Extent2D extent)
+/// <summary>
+///     The images a surface renders into. They are <see cref="Extent" /> pixels, while views draw in logical units,
+///     so the projection maps <see cref="Extent" /> divided by <see cref="Scale" /> onto them.
+/// </summary>
+public class SurfaceContext(in Extent2D extent, float scale = 1f)
 {
     /// <summary>
     ///     The render extent of the <see cref="MainImageId" /> , <see cref="StencilImageId" /> and <see cref="CopyImageId" />
@@ -14,7 +18,12 @@ public class SurfaceContext(in Extent2D extent)
     /// <summary>
     ///     The projection matrix that was used to render this surface
     /// </summary>
-    public Matrix4x4 ProjectionMatrix = MathR.ViewportProjection(extent.Width, extent.Height, 0.0f, 1.0f);
+    public Matrix4x4 ProjectionMatrix = MathR.ViewportProjection(extent.Width / scale, extent.Height / scale, 0.0f, 1.0f);
+
+    /// <summary>
+    ///     How many pixels of <see cref="Extent" /> make one logical unit.
+    /// </summary>
+    public float Scale = scale;
 
     /// <summary>
     ///     The id of the image that the surface was rendered to

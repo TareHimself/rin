@@ -22,7 +22,15 @@ public interface ISurface : IDisposable, IUpdatable
 
     public void Init();
 
+    /// <summary>
+    ///     The size in logical units, which is what views lay out in.
+    /// </summary>
     public Vector2 GetSize();
+
+    /// <summary>
+    ///     How many pixels make one logical unit.
+    /// </summary>
+    public float GetScale();
 
     public void ClearFocus();
 

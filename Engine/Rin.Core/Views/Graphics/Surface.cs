@@ -65,6 +65,11 @@ public abstract class Surface : ISurface
 
     public abstract Vector2 GetSize();
 
+    public virtual float GetScale()
+    {
+        return 1f;
+    }
+
     public virtual void ClearFocus()
     {
         FocusedView?.OnFocusLost();
@@ -94,6 +99,7 @@ public abstract class Surface : ISurface
 
         var drawList = CommandLists.Take();
         drawList.SurfaceSize = size;
+        drawList.Scale = GetScale();
         _rootView.Collect(_rootView.BoxToParent(), new Rect2D
         {
             Size = size

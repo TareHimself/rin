@@ -1,7 +1,9 @@
 using System.Numerics;
 using Rin.Core.Audio;
 using Rin.Core.Graphics;
+using Rin.Core.Graphics.Graph;
 using Rin.Core.Graphics.Windows;
+using Rin.Core.Graphics.Windows.Events;
 using Rin.Core.Shared;
 using Rin.Core.Views;
 using Rin.Core.Views.Events;
@@ -79,6 +81,7 @@ internal sealed class FakeSurface : ISurface
     public IClipboard Clipboard { get; } = new InMemoryClipboard();
     public void Init() { }
     public Vector2 GetSize() => new(1000f);
+    public float GetScale() => 1f;
     public int FocusClears { get; private set; }
     public void ClearFocus() => FocusClears++;
     public bool RequestFocus(IView requester) => false;
@@ -196,4 +199,81 @@ internal sealed class FakeFont(IFontManager manager) : IFont
 
         return text.Length;
     }
+}
+
+/// <summary>
+///     <see cref="IWindow" /> whose pixel size, scale and cursor the test sets, and which records what it is told.
+/// </summary>
+internal sealed class FakeWindow : IWindow
+{
+    public Extent2D Size = new(800, 600);
+    public float Scale = 1f;
+    public Vector2 Cursor;
+    public Vector2? LastCursorSet;
+    public Rect2D? LastTypingRect;
+
+    public IWindow? Parent => null;
+    public bool IsFullscreen => false;
+    public event Action<KeyEvent>? OnKey;
+    public event Action<CursorMoveEvent>? OnCursorMoved;
+    public event Action<CursorButtonEvent>? OnCursorButton;
+    public event Action<FocusEvent>? OnCursorFocus;
+    public event Action<FocusEvent>? OnKeyboardFocus;
+    public event Action<ScrollEvent>? OnScroll;
+    public event Action<ResizeEvent>? OnResize;
+    public event Action<CloseEvent>? OnClose;
+    public event Action<CharacterEvent>? OnCharacter;
+    public event Action<TextPreeditEvent>? OnTextPreedit;
+    public event Action<MaximizeEvent>? OnMaximize;
+    public event Action<RefreshEvent>? OnRefresh;
+    public event Action<MinimizeEvent>? OnMinimize;
+    public event Action<DragEvent>? OnDragEnter;
+    public event Action<DragEvent>? OnDragOver;
+    public event Action? OnDragLeave;
+    public event Action<DropEvent>? OnDrop;
+    public event Action? OnDispose;
+
+    public void SetHitTestCallback(Func<WindowHitTestResult, IWindow>? callback) { }
+    public Vector2 GetCursorPosition() => Cursor;
+    public void SetCursorPosition(in Vector2 position) => LastCursorSet = position;
+    public void SetFullscreen(bool state) { }
+    public void SetSize(in Extent2D size) => Size = size;
+    public Extent2D GetSize() => Size;
+    public float GetScale() => Scale;
+    public IWindow CreateChild(string name, in Extent2D extent, WindowFlags flags = WindowFlags.Visible) =>
+        throw new NotSupportedException();
+    public void StartTyping() { }
+    public void StopTyping() { }
+    public void SetTypingRect(in Rect2D caret) => LastTypingRect = caret;
+
+    public void RaiseResize() => OnResize?.Invoke(new ResizeEvent { Window = this, Size = Size });
+
+    public void RaiseCursorButton(Vector2 position, InputState state) => OnCursorButton?.Invoke(new CursorButtonEvent
+    {
+        Window = this, Position = position, Button = CursorButton.One, Modifiers = default, State = state
+    });
+
+    public void Dispose()
+    {
+        _ = OnKey; _ = OnCursorMoved; _ = OnCursorFocus; _ = OnKeyboardFocus; _ = OnScroll; _ = OnClose;
+        _ = OnCharacter; _ = OnTextPreedit; _ = OnMaximize; _ = OnRefresh; _ = OnMinimize; _ = OnDragEnter;
+        _ = OnDragOver; _ = OnDragLeave; _ = OnDrop; _ = OnDispose;
+    }
+}
+
+/// <summary>
+///     <see cref="IWindowRenderer" /> that renders at its <see cref="FakeWindow" />'s pixel size and draws nothing.
+/// </summary>
+internal sealed class FakeWindowRenderer(FakeWindow window) : IWindowRenderer
+{
+    public bool VsyncEnabled => false;
+    public event Action<IGraphCollector>? OnCollect;
+    public uint DestinationImageId => 0;
+    public IWindow GetWindow() => window;
+    public Extent2D GetRenderExtent() => window.Size;
+    public void SetVsyncEnabled(bool enabled) { }
+    public IRenderData? Collect() => null;
+    public bool BeginFrame(IRenderData data, IGraphBuilder builder) => false;
+    public void EndFrame(IExecutionContext ctx) { }
+    public void Dispose() => _ = OnCollect;
 }

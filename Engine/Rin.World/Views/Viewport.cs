@@ -173,7 +173,7 @@ public class Viewport : ContentView
     public override void CollectContent(in Matrix4x4 transform, CommandList commands)
     {
         // Runs on the collect (main) thread, inside the render barrier, so reading the world is safe.
-        var context = Snapshot(GetRenderSize().ToExtent());
+        var context = Snapshot((GetRenderSize() * commands.Scale).ToExtent());
         commands.Add(new DrawViewportCommand(context, GetContentSize(), transform));
         commands.AddText(transform, "Noto Sans", GetModeText());
     }

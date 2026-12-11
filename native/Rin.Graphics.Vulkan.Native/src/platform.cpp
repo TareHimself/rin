@@ -108,6 +108,11 @@ rwin::Extent2D platformWindowGetSize(std::uint64_t handle)
     return rwin::getWindowClientSize(handle);
 }
 
+float platformWindowGetScale(std::uint64_t handle)
+{
+    return rwin::getWindowDpi(handle) / rwin::getDefaultDpi();
+}
+
 void platformWindowSetFullscreen(std::uint64_t handle, std::uint8_t fullscreen)
 {
     rwin::setWindowFullscreen(handle, fullscreen != 0);

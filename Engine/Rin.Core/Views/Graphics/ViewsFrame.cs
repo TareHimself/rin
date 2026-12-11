@@ -11,4 +11,5 @@ public class ViewsFrame(
     public Extent2D Extent = context.Extent;
 
     public Matrix4x4 ProjectionMatrix = context.ProjectionMatrix;
+    public float Scale = context.Scale;
 }

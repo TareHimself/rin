@@ -14,6 +14,12 @@ public partial class StencilBatchShader : Shader
     public struct PushConstants
     {
         public Matrix4x4 Projection;
+
+        /// <summary>
+        ///     Pixels per logical unit, to bring the pixel fragment position into the clips' logical space.
+        /// </summary>
+        public float Scale;
+
         public DeviceSpan<StencilClip> Clips;
     }
 
@@ -58,8 +64,8 @@ public partial class StencilBatchShader : Shader
     public void Fragment(FragmentIn input)
     {
         var clip = Push.Clips[input.QuadIndex];
-        var result = ViewShaderMath.ApplyBorderRadius(input.Coordinate, new Vector4(0f, 0f, 0f, 1f),
-            BorderRadius.All(0f), clip.Size, clip.InverseTransform, 1f);
+        var result = ViewShaderMath.ApplyBorderRadius(input.Coordinate / Push.Scale, new Vector4(0f, 0f, 0f, 1f),
+            BorderRadius.All(0f), clip.Size, clip.InverseTransform, 1f / Push.Scale);
 
         if (result.W > 0.01f) Discard();
     }

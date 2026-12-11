@@ -38,4 +38,20 @@ public class BlurCommandTests
 
         Assert.That(list.Commands, Is.Empty);
     }
+
+    [Test]
+    public void ItsBoundingBoxAndRadiusAreInPixels()
+    {
+        var list = new CommandList { SurfaceSize = new Vector2(400f, 300f), Scale = 2f };
+
+        list.AddBlur(At(10f, 20f), new Vector2(100f, 50f), radius: 5f);
+
+        var init = (BlurInitCommand)list.Commands[0];
+        Assert.Multiple(() =>
+        {
+            Assert.That(init.BoundingBoxP1, Is.EqualTo(new Vector2(20f, 40f)));
+            Assert.That(init.BoundingBoxP2, Is.EqualTo(new Vector2(220f, 140f)));
+            Assert.That(init.Radius, Is.EqualTo(new Vector2(10f)));
+        });
+    }
 }

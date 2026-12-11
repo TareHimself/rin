@@ -57,6 +57,11 @@ public interface IWindow : IDisposable
     /// </summary>
     public Extent2D GetSize();
 
+    /// <summary>
+    ///     How many pixels make one logical unit on this window's monitor, 1 at the platform's default DPI.
+    /// </summary>
+    public float GetScale();
+
     public IWindow CreateChild(string name, in Extent2D extent, WindowFlags flags = WindowFlags.Visible);
 
     /// <summary>
