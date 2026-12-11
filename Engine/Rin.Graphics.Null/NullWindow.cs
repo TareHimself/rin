@@ -20,6 +20,7 @@ internal sealed class NullWindow(string name, Extent2D extent, IWindow? parent) 
     public event Action<FocusEvent>? OnKeyboardFocus;
     public event Action<ScrollEvent>? OnScroll;
     public event Action<ResizeEvent>? OnResize;
+    public event Action<ScaleChangedEvent>? OnScaleChanged;
     public event Action<CloseEvent>? OnClose;
     public event Action<CharacterEvent>? OnCharacter;
     public event Action<TextPreeditEvent>? OnTextPreedit;

@@ -161,6 +161,23 @@ public class RinWindowTests
         Assert.That(raised?.Size, Is.EqualTo(new Extent2D(800, 600)));
     }
 
+    [Test]
+    public void ProcessEventResizeRaisesOnScaleChangedOnlyWhenTheScaleChanged()
+    {
+        var raised = new List<float>();
+        _window.OnScaleChanged += e => raised.Add(e.Scale);
+        var e = Event(Native.Window.EventType.Resize, _handle);
+
+        _window.ProcessEvent(Resolved(e) with { Scale = 1f });
+        _window.ProcessEvent(Resolved(e) with { Scale = 2f });
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(raised, Is.EqualTo(new[] { 2f }));
+            Assert.That(_window.GetScale(), Is.EqualTo(2f));
+        });
+    }
+
     [TestCase(1, true)]
     [TestCase(0, false)]
     public void ProcessEventKeyboardFocusMapsTheFocusedFlag(int focused, bool expected)

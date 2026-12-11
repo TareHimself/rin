@@ -221,6 +221,7 @@ internal sealed class FakeWindow : IWindow
     public event Action<FocusEvent>? OnKeyboardFocus;
     public event Action<ScrollEvent>? OnScroll;
     public event Action<ResizeEvent>? OnResize;
+    public event Action<ScaleChangedEvent>? OnScaleChanged;
     public event Action<CloseEvent>? OnClose;
     public event Action<CharacterEvent>? OnCharacter;
     public event Action<TextPreeditEvent>? OnTextPreedit;
@@ -247,6 +248,8 @@ internal sealed class FakeWindow : IWindow
     public void SetTypingRect(in Rect2D caret) => LastTypingRect = caret;
 
     public void RaiseResize() => OnResize?.Invoke(new ResizeEvent { Window = this, Size = Size });
+
+    public void RaiseScaleChanged() => OnScaleChanged?.Invoke(new ScaleChangedEvent { Window = this, Scale = Scale });
 
     public void RaiseCursorButton(Vector2 position, InputState state) => OnCursorButton?.Invoke(new CursorButtonEvent
     {
