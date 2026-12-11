@@ -32,7 +32,16 @@ public sealed class GraphSnapshotService : IDisposable
 
     private void OnCollect(IGraphCollector collector)
     {
-        if (Interlocked.Exchange(ref _requested, 0) == 1) collector.Add(new ProbeData(this));
+        // Probe every frame until one is written: a collected frame can be dropped before it is rendered.
+        if (Volatile.Read(ref _requested) == 1) collector.Add(new ProbeData(this));
+    }
+
+    /// <summary>
+    ///     Claims the pending request, so only the first probe written into a graph captures it.
+    /// </summary>
+    private bool TryClaimRequest()
+    {
+        return Interlocked.Exchange(ref _requested, 0) == 1;
     }
 
     private void Publish(ICompiledGraph graph, IGraphConfig? config, IGraphBuilder builder, uint probePassId)
@@ -52,6 +61,8 @@ public sealed class GraphSnapshotService : IDisposable
     {
         public void Write(IGraphBuilder builder)
         {
+            if (!owner.TryClaimRequest()) return;
+
             IGraphConfig? config = null;
             builder.AddPass(new TerminalActionPass(
                 (_, passConfig) => config = passConfig,
