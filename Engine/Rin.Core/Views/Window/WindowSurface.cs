@@ -9,14 +9,19 @@ using Rin.Core.Views.Graphics;
 namespace Rin.Core.Views.Window;
 
 /// <summary>
-///     A surface that displays views on a window
+///     A surface that displays views on a window, in logical units (window pixels divided by <see cref="GetScale" />)
 /// </summary>
+/// <remarks>
+///     Every conversion goes through <see cref="GetScale" />, so a subclass can override it to opt out of the
+///     window's DPI (return 1) or apply its own, calling <see cref="NotifyScaleChanged" /> when its value changes.
+/// </remarks>
 public class WindowSurface : Surface, IWindowSurface
 {
     private bool _minimized;
+    private Vector2 _sentSize;
     private Extent2D _size;
 
-    public WindowSurface(IWindowRenderer renderer)
+    public WindowSurface(IWindowRenderer renderer, IGraphicsModule? graphicsModule = null) : base(graphicsModule)
     {
         Renderer = renderer;
         _size = Renderer.GetRenderExtent();
@@ -29,6 +34,8 @@ public class WindowSurface : Surface, IWindowSurface
     public override void Init()
     {
         base.Init();
+        // Views are laid out at this size as they are added; set here because GetScale is virtual.
+        _sentSize = GetSize();
         Window.OnCursorButton += OnMouseButton;
         Window.OnCursorMoved += OnMouseMove;
         Window.OnScroll += OnScroll;
@@ -37,6 +44,7 @@ public class WindowSurface : Surface, IWindowSurface
         Window.OnTextPreedit += OnTextPreedit;
         Renderer.OnCollect += Collect;
         Window.OnResize += OnWindowResized;
+        Window.OnScaleChanged += OnWindowScaleChanged;
         Window.OnCursorFocus += OnCursorFocus;
     }
 
@@ -44,6 +52,7 @@ public class WindowSurface : Surface, IWindowSurface
     {
         base.Dispose();
         Window.OnResize -= OnWindowResized;
+        Window.OnScaleChanged -= OnWindowScaleChanged;
         Renderer.OnCollect -= Collect;
         Window.OnCursorButton -= OnMouseButton;
         Window.OnCursorMoved -= OnMouseMove;
@@ -56,12 +65,12 @@ public class WindowSurface : Surface, IWindowSurface
 
     public override Vector2 GetCursorPosition()
     {
-        return Window.GetCursorPosition();
+        return ToLogical(Window.GetCursorPosition());
     }
 
     public override void SetCursorPosition(Vector2 position)
     {
-        Window.SetCursorPosition(position);
+        Window.SetCursorPosition(position * GetScale());
     }
 
     public override void StartTyping(View view)
@@ -76,12 +85,41 @@ public class WindowSurface : Surface, IWindowSurface
 
     public override void SetTypingRect(View view, in Rect2D caret)
     {
-        Window.SetTypingRect(caret);
+        var scale = GetScale();
+        Window.SetTypingRect(new Rect2D(caret.Offset * scale, caret.Size * scale));
     }
 
     public override Vector2 GetSize()
     {
-        return new Vector2(_size.Width, _size.Height);
+        return ToLogical(new Vector2(_size.Width, _size.Height));
+    }
+
+    public override float GetScale()
+    {
+        return Window.GetScale();
+    }
+
+    /// <summary>
+    ///     Lays views out again at the new logical size, for a subclass whose <see cref="GetScale" /> changed.
+    /// </summary>
+    protected void NotifyScaleChanged()
+    {
+        SendSize();
+    }
+
+    private Vector2 ToLogical(Vector2 pixels)
+    {
+        return pixels / GetScale();
+    }
+
+    // A DPI change raises both a resize and a scale change; only the first one changes the logical size.
+    private void SendSize()
+    {
+        if (_minimized) return;
+        var size = GetSize();
+        if (size == _sentSize) return;
+        _sentSize = size;
+        ReceiveResize(new ResizeSurfaceEvent(this, size));
     }
 
     private void Collect(IGraphCollector collector)
@@ -93,7 +131,12 @@ public class WindowSurface : Surface, IWindowSurface
     {
         _size = Renderer.GetRenderExtent();
         _minimized = _size.Width == 0 || _size.Height == 0;
-        if (!_minimized) ReceiveResize(new ResizeSurfaceEvent(this, new Vector2(_size.Width, _size.Height)));
+        SendSize();
+    }
+
+    private void OnWindowScaleChanged(ScaleChangedEvent e)
+    {
+        NotifyScaleChanged();
     }
 
     protected void OnKeyboard(KeyEvent e)
@@ -116,10 +159,10 @@ public class WindowSurface : Surface, IWindowSurface
         switch (e.State)
         {
             case InputState.Released:
-                ReceiveCursorUp(new CursorUpSurfaceEvent(this, e.Button, e.Position));
+                ReceiveCursorUp(new CursorUpSurfaceEvent(this, e.Button, ToLogical(e.Position)));
                 break;
             case InputState.Pressed:
-                ReceiveCursorDown(new CursorDownSurfaceEvent(this, e.Button, e.Position));
+                ReceiveCursorDown(new CursorDownSurfaceEvent(this, e.Button, ToLogical(e.Position)));
                 break;
             case InputState.Repeat:
                 break;
@@ -130,18 +173,18 @@ public class WindowSurface : Surface, IWindowSurface
 
     protected void OnMouseMove(CursorMoveEvent e)
     {
-        ReceiveCursorMove(new CursorMoveSurfaceEvent(this, e.Position));
+        ReceiveCursorMove(new CursorMoveSurfaceEvent(this, ToLogical(e.Position)));
     }
 
     protected void OnScroll(ScrollEvent e)
     {
-        ReceiveScroll(new ScrollSurfaceEvent(this, e.Position, e.Delta));
+        ReceiveScroll(new ScrollSurfaceEvent(this, ToLogical(e.Position), ToLogical(e.Delta)));
     }
 
     protected void OnCursorFocus(FocusEvent e)
     {
         if (e.IsFocused)
-            ReceiveCursorEnter(new CursorMoveSurfaceEvent(this, Window.GetCursorPosition()));
+            ReceiveCursorEnter(new CursorMoveSurfaceEvent(this, GetCursorPosition()));
         else
             ReceiveCursorLeave();
     }

@@ -16,6 +16,12 @@ public interface IWindow : IDisposable
     public event Action<FocusEvent>? OnKeyboardFocus;
     public event Action<ScrollEvent>? OnScroll;
     public event Action<ResizeEvent>? OnResize;
+
+    /// <summary>
+    ///     <see cref="GetScale" /> changed, raised right after the resize that carried the change.
+    /// </summary>
+    public event Action<ScaleChangedEvent>? OnScaleChanged;
+
     public event Action<CloseEvent>? OnClose;
     public event Action<CharacterEvent>? OnCharacter;
     public event Action<TextPreeditEvent>? OnTextPreedit;
@@ -56,6 +62,11 @@ public interface IWindow : IDisposable
     ///     Gets the rect for the drawable area of this window
     /// </summary>
     public Extent2D GetSize();
+
+    /// <summary>
+    ///     How many pixels make one logical unit on this window's monitor, 1 at the platform's default DPI.
+    /// </summary>
+    public float GetScale();
 
     public IWindow CreateChild(string name, in Extent2D extent, WindowFlags flags = WindowFlags.Visible);
 

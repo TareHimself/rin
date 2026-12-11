@@ -29,14 +29,20 @@ internal class BlurInitCommand : TCommand<BlurInitPassConfig, BlurInitCommandHan
     // The transform in Surface Space
     public Matrix4x4 Transform;
 
+    /// <remarks>
+    ///     The bounding box and radius are in pixels (logical units times <paramref name="scale" />), since they size
+    ///     and address the surface's images.
+    /// </remarks>
     public BlurInitCommand(in Matrix4x4 transform, float strength, float radius, in Vector2 size,
-        in Vector2 surfaceSize, in Vector4 tint)
+        in Vector2 surfaceSize, float scale, in Vector4 tint)
     {
-        Radius = BlurRadius = new Vector2(radius);
+        Radius = BlurRadius = new Vector2(radius * scale);
         Strength = strength;
         Size = size;
         Tint = tint;
-        var boundingBox = Rect2D.Clamp(new Rect2D(Vector2.Zero, size, transform), new Rect2D(Vector2.Zero, surfaceSize));
+        var toPixels = transform * Matrix4x4.CreateScale(scale, scale, 1f);
+        var boundingBox = Rect2D.Clamp(new Rect2D(Vector2.Zero, size, toPixels),
+            new Rect2D(Vector2.Zero, surfaceSize * scale));
 
         // Need to do pixel rounding for regular bounding box
         BoundingBoxP1 = boundingBox.Offset;
@@ -65,7 +71,7 @@ public static class BlurPassExtensions
         float radius = 5.0f, Vector4? tint = null)
     {
         if (size.X == 0 || size.Y == 0 || strength <= 0 || radius <= 0) return self;
-        var initCommand = new BlurInitCommand(transform, strength, radius, size, self.SurfaceSize,
+        var initCommand = new BlurInitCommand(transform, strength, radius, size, self.SurfaceSize, self.Scale,
             tint.GetValueOrDefault(Vector4.One));
 
         var isOffSurface = initCommand.BoundingBoxP2.X <= initCommand.BoundingBoxP1.X ||

@@ -22,6 +22,9 @@ RIN_NATIVE_API void platformWindowSetCursorPosition(std::uint64_t handle,rwin::V
 
 RIN_NATIVE_API rwin::Extent2D platformWindowGetSize(std::uint64_t handle);
 
+// How many pixels make one logical unit on the window's monitor, 1 at the platform's default DPI.
+RIN_NATIVE_API float platformWindowGetScale(std::uint64_t handle);
+
 RIN_NATIVE_API void platformWindowSetFullscreen(std::uint64_t handle,std::uint8_t fullscreen);
 
 RIN_NATIVE_API void platformWindowSetSize(std::uint64_t handle,rwin::Extent2D size);

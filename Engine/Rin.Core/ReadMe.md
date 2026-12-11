@@ -36,7 +36,7 @@ A `View` is a node in a tree on a `Surface`. Each frame the surface lays the tre
 
 - Layout is measure then arrange: `GetDesiredSize` (cached) and `View.Layout(available, fill)`. A view fills its slot only when `fill` is true.
 - After changing anything that affects size, call `InvalidateDesiredSize()` and `InvalidateLayout()`.
-- Layout is in device pixels. There is no DPI scaling.
+- Layout, input and drawing are in logical units: window pixels divided by the surface's scale, which is the window's DPI scale unless a `WindowSurface` subclass overrides `GetScale` (for example a HUD with its own scaling). The surface renders at full pixel size, and a DPI change raises `IWindow.OnScaleChanged`, so moving a window to another monitor lays it out again.
 - Clipping uses the stencil buffer: each distinct clip stack costs a stencil write, and the eighth in a run forces a clear.
 - Text is shaped with HarfBuzz and drawn from MTSDF atlases.
 

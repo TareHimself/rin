@@ -42,6 +42,7 @@ public static unsafe class NativeFake
     private sealed class FakeWindow
     {
         public Extent2D Size;
+        public float Scale = 1f;
         public Vector2 Cursor;
         public bool Fullscreen;
         public DropCallbacks? Drop;
@@ -246,6 +247,9 @@ public static unsafe class NativeFake
 
     [UnmanagedCallersOnly(EntryPoint = "platformWindowGetSize")]
     public static Extent2D PlatformWindowGetSize(ulong handle) => Windows[handle].Size;
+
+    [UnmanagedCallersOnly(EntryPoint = "platformWindowGetScale")]
+    public static float PlatformWindowGetScale(ulong handle) => Windows[handle].Scale;
 
     [UnmanagedCallersOnly(EntryPoint = "platformWindowSetFullscreen")]
     public static void PlatformWindowSetFullscreen(ulong handle, byte fullscreen) =>

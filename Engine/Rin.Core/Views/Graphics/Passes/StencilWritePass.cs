@@ -55,6 +55,7 @@ public partial class StencilWritePass : IPass, IDisposable
             bindContext.Push(new StencilBatchShader.PushConstants
                 {
                     Projection = _surfaceContext.ProjectionMatrix,
+                    Scale = _surfaceContext.Scale,
                     Clips = clipsBuffer.ToDeviceSpan<StencilClip>()
                 })
                 .Draw(6, (uint)_clips.Count);

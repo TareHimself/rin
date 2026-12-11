@@ -12,6 +12,7 @@ public class RinWindow : IWindow
     private readonly HashSet<IWindow> _children = [];
     private readonly GCHandle _self;
     private ulong _handle;
+    private float _scale;
     private bool _typing;
     private Native.Window.Rect2D _typingRect;
     private ExceptionDispatchInfo? _dragHandlerError;
@@ -21,6 +22,7 @@ public class RinWindow : IWindow
         _handle = handle;
         Parent = parent;
         _self = GCHandle.Alloc(this);
+        _scale = Native.platformWindowGetScale(handle);
         RegisterDropCallbacks();
     }
 
@@ -48,6 +50,7 @@ public class RinWindow : IWindow
     public event Action<FocusEvent>? OnKeyboardFocus;
     public event Action<ScrollEvent>? OnScroll;
     public event Action<ResizeEvent>? OnResize;
+    public event Action<ScaleChangedEvent>? OnScaleChanged;
     public event Action<CloseEvent>? OnClose;
     public event Action<CharacterEvent>? OnCharacter;
     public event Action<TextPreeditEvent>? OnTextPreedit;
@@ -228,6 +231,11 @@ public class RinWindow : IWindow
         return Native.platformWindowGetSize(_handle);
     }
 
+    public float GetScale()
+    {
+        return _scale;
+    }
+
     public IWindow CreateChild(string name, in Extent2D extent, WindowFlags flags = WindowFlags.Visible)
     {
         var child = IGraphicsModule.Get().CreateWindow(name, extent, flags, this);
@@ -286,6 +294,13 @@ public class RinWindow : IWindow
                     Window = this,
                     Size = e.resize.size
                 });
+                // A DPI change always arrives as a resize.
+                if (resolved.Scale is { } scale && scale != _scale)
+                {
+                    _scale = scale;
+                    OnScaleChanged?.Invoke(new ScaleChangedEvent { Window = this, Scale = scale });
+                }
+
                 break;
             case Native.Window.EventType.Minimize:
                 OnMinimize?.Invoke(new MinimizeEvent

@@ -22,12 +22,12 @@ public class DefaultCollectedSurfaceData : ICollectedSurfaceData, IDisposable
     {
         _commandList = commandList;
         _commandLists = commandLists;
-        var size = _commandList.SurfaceSize.Ceiling();
+        var size = (_commandList.SurfaceSize * _commandList.Scale).Ceiling();
         SurfaceContext = new SurfaceContext(new Extent2D
         {
             Width = (uint)size.X,
             Height = (uint)size.Y
-        });
+        }, _commandList.Scale);
     }
 
     public virtual void Write(IGraphBuilder builder)

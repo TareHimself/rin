@@ -176,6 +176,9 @@ internal static partial class Native
     public static partial Extent2D platformWindowGetSize(ulong handle);
 
     [LibraryImport(DllName)]
+    public static partial float platformWindowGetScale(ulong handle);
+
+    [LibraryImport(DllName)]
     public static partial void platformWindowSetFullscreen(ulong handle,
         [MarshalAs(UnmanagedType.U1)] bool fullscreen);
 

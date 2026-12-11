@@ -51,6 +51,11 @@ public class CommandList : IResettable
     private int _depth;
     public List<ClipInfo> Clips { get; } = [];
     public required Vector2 SurfaceSize { get; set; }
+
+    /// <summary>
+    ///     How many pixels make one unit of <see cref="SurfaceSize" />.
+    /// </summary>
+    public float Scale { get; set; } = 1f;
     public Dictionary<ClipStackKey, uint[]> UniqueClipStacks { get; } = [];
 
     public CommandList Add(ICommand command)

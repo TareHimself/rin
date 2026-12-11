@@ -20,6 +20,7 @@ internal sealed class NullWindow(string name, Extent2D extent, IWindow? parent) 
     public event Action<FocusEvent>? OnKeyboardFocus;
     public event Action<ScrollEvent>? OnScroll;
     public event Action<ResizeEvent>? OnResize;
+    public event Action<ScaleChangedEvent>? OnScaleChanged;
     public event Action<CloseEvent>? OnClose;
     public event Action<CharacterEvent>? OnCharacter;
     public event Action<TextPreeditEvent>? OnTextPreedit;
@@ -58,6 +59,11 @@ internal sealed class NullWindow(string name, Extent2D extent, IWindow? parent) 
     public Extent2D GetSize()
     {
         return _size;
+    }
+
+    public float GetScale()
+    {
+        return 1f;
     }
 
     public IWindow CreateChild(string childName, in Extent2D childExtent, WindowFlags flags = WindowFlags.Visible)

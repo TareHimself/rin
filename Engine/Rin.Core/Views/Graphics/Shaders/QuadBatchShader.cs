@@ -11,7 +11,12 @@ public partial class QuadBatchShader : ViewShader<QuadBatchShader.FragmentIn>
     public struct PushConstants
     {
         public Matrix4x4 Projection;
-        public Vector4 Viewport;
+
+        /// <summary>
+        ///     Pixels per logical unit, to bring the pixel fragment position into the quads' logical space.
+        /// </summary>
+        public float Scale;
+
         public DeviceSpan<Quad> Quads;
     }
 
@@ -80,20 +85,22 @@ public partial class QuadBatchShader : ViewShader<QuadBatchShader.FragmentIn>
     {
         var quad = Push.Quads[input.QuadIndex];
         var mode = quad.Mode;
+        var position = input.Coordinate / Push.Scale;
+        var pixel = 1f / Push.Scale;
 
         switch (mode)
         {
             case Quad.RenderMode.Line:
             {
                 var data = quad.LineInfo;
-                var distance = Sd.Segment(input.Coordinate, data.Begin, data.End) - data.Thickness * 0.5f;
+                var distance = Sd.Segment(position, data.Begin, data.End) - data.Thickness * 0.5f;
                 return Coverage(ColorOf(data.Color), distance);
             }
 
             case Quad.RenderMode.Circle:
             {
                 var data = quad.CircleInfo;
-                var local = ViewShaderMath.TransformPoint(input.Coordinate, data.InverseTransform);
+                var local = ViewShaderMath.TransformPoint(position, data.InverseTransform);
                 var distance = Sd.Circle(local, new Vector2(data.Radius), data.Radius);
                 return Coverage(ColorOf(data.Color), distance);
             }
@@ -101,7 +108,7 @@ public partial class QuadBatchShader : ViewShader<QuadBatchShader.FragmentIn>
             case Quad.RenderMode.Rectangle:
             {
                 var data = quad.RectangleInfo;
-                var local = ViewShaderMath.TransformPoint(input.Coordinate, data.InverseTransform);
+                var local = ViewShaderMath.TransformPoint(position, data.InverseTransform);
                 var halfSize = quad.Size / 2f;
                 var distance = ViewShaderMath.SdRoundedBox(local - halfSize, halfSize, data.BorderRadius);
                 return Coverage(ColorOf(data.Color), distance);
@@ -110,14 +117,14 @@ public partial class QuadBatchShader : ViewShader<QuadBatchShader.FragmentIn>
             case Quad.RenderMode.QuadraticCurve:
             {
                 var data = quad.QuadraticCurveInfo;
-                var distance = Sd.Bezier(input.Coordinate, data.Begin, data.End, data.Control) - data.Thickness * 0.5f;
+                var distance = Sd.Bezier(position, data.Begin, data.End, data.Control) - data.Thickness * 0.5f;
                 return Coverage(ColorOf(data.Color), distance);
             }
 
             case Quad.RenderMode.CubicCurve:
             {
                 var data = quad.CubicCurveInfo;
-                var distance = Sd.Cubic(input.Coordinate, data.Begin, data.End, data.ControlA, data.ControlB) -
+                var distance = Sd.Cubic(position, data.Begin, data.End, data.ControlA, data.ControlB) -
                                data.Thickness * 0.5f;
                 return Coverage(ColorOf(data.Color), distance);
             }
@@ -127,8 +134,8 @@ public partial class QuadBatchShader : ViewShader<QuadBatchShader.FragmentIn>
                 var data = quad.TextureInfo;
                 var uv = AtlasUv(input.Uv, data.UV);
                 var color = BindlessData.SampleTexture(data.ImageHandle, uv, ImageTiling.Repeat, ImageFilter.Linear) * data.Tint;
-                return ViewShaderMath.ApplyBorderRadius(input.Coordinate, color, data.BorderRadius, quad.Size,
-                    data.InverseTransform, 1f);
+                return ViewShaderMath.ApplyBorderRadius(position, color, data.BorderRadius, quad.Size,
+                    data.InverseTransform, pixel);
             }
 
             case Quad.RenderMode.Mtsdf:
@@ -153,8 +160,8 @@ public partial class QuadBatchShader : ViewShader<QuadBatchShader.FragmentIn>
                 const float pi = 3.14159265359f;
                 var hue = (Atan2(centered.Y, centered.X) + pi) / (pi * 2f);
                 var rgb = ViewShaderMath.Hsv2Rgb(new Vector3(hue, radius, 1f));
-                return ViewShaderMath.ApplyBorderRadius(input.Coordinate, new Vector4(rgb, 1f), BorderRadius.All(quad.Size.X / 2f),
-                    quad.Size, data.InverseTransform, 1f);
+                return ViewShaderMath.ApplyBorderRadius(position, new Vector4(rgb, 1f), BorderRadius.All(quad.Size.X / 2f),
+                    quad.Size, data.InverseTransform, pixel);
             }
 
             case Quad.RenderMode.Gradient:
@@ -164,8 +171,8 @@ public partial class QuadBatchShader : ViewShader<QuadBatchShader.FragmentIn>
                 var offset = input.Uv - data.Begin;
                 var along = Dot(offset, axis) / Max(Dot(axis, axis), 1e-6f);
                 var color = Lerp(ColorOf(data.From), ColorOf(data.To), Clamp(along, 0f, 1f));
-                return ViewShaderMath.ApplyBorderRadius(input.Coordinate, color, data.BorderRadius, quad.Size,
-                    data.InverseTransform, 1f);
+                return ViewShaderMath.ApplyBorderRadius(position, color, data.BorderRadius, quad.Size,
+                    data.InverseTransform, pixel);
             }
 
             default:

@@ -35,7 +35,7 @@ public sealed partial class DefaultQuadBatcher : SimpleQuadBatcher<QuadBatch>
         bindContext.Push(new QuadBatchShader.PushConstants
         {
             Projection = frame.ProjectionMatrix,
-            Viewport = new Vector4(0, 0, frame.Extent.Width, frame.Extent.Height),
+            Scale = frame.Scale,
             Quads = view.ToDeviceSpan<Quad>()
         });
         return (uint)batch.QuadCount;
