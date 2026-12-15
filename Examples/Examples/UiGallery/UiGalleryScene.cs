@@ -208,7 +208,7 @@ public static class UiGalleryScene
 
             commands.AddCircleTopLeft(At(origin, 40, 20), 22f, Color.FromRgb(1f, 0.9f, 0.2f));
             commands.AddCircleTopLeft(At(origin, 190, 80), 28f, Color.FromRgb(0.2f, 0.9f, 0.5f));
-            commands.AddBlur(At(origin, 60, 30), new Vector2(160, 80), 6f, 12f, new Color(1f, 1f, 1f, 0.15f));
+            commands.AddBlur(At(origin, 60, 30), new Vector2(160, 80), 6f, 12f, Color.White);
             commands.AddText(At(origin, 76, 56), fontName, "Blurred backdrop", 16f, Color.White);
         }
 
