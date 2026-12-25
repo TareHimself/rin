@@ -8,4 +8,4 @@ dotnet run --project Experiments/experiment.Slug/experiment.Slug.csproj
 
 `HOW_SLUG_WORKS.md` in this folder explains the technique.
 
-References: Rin.Core, Rin.Graphics.Vulkan, Rin.Audio.Miniaudio, Rin.Shade, Rin.SourceGenerators, Examples.Common. Packages: SixLabors.Fonts.
+References: Rin.Core, Rin.Graphics.Vulkan, Rin.Shade, Rin.SourceGenerators, Examples.Common. Packages: SixLabors.Fonts.
