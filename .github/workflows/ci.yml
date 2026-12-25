@@ -89,6 +89,7 @@ jobs:
           - { name: Rin.Graphics.Vulkan.Tests, project: Engine/Rin.Graphics.Vulkan.Tests/Rin.Graphics.Vulkan.Tests.csproj, fakes: true, args: '-p:RinShadeSkipCompile=true' }
           - { name: Rin.Shade.Tests, project: Shade/Rin.Shade.Tests/Rin.Shade.Tests.csproj, fakes: false, args: '' }
           - { name: Examples.Tests, project: Examples/Examples.Tests/Examples.Tests.csproj, fakes: false, args: '-p:RinShadeSkipCompile=true' }
+          - { name: Rin.Checks.Tests, project: Tools/Rin.Checks.Tests/Rin.Checks.Tests.csproj, fakes: false, copies: true, args: '-p:RinShadeSkipCompile=true' }
     steps:
       - name: Skip, this project is not affected
         if: env.RUN != 'true'
@@ -113,12 +114,16 @@ jobs:
         if: env.RUN == 'true' && matrix.fakes
         run: uv run python scripts/publish_native_fakes.py win-x64
 
+      - uses: ./.github/actions/setup-copy-check
+        if: env.RUN == 'true' && matrix.copies
+
       - name: Test
         if: env.RUN == 'true'
         run: dotnet test ${{ matrix.project }} ${{ matrix.args }} --no-restore --nologo --logger "console;verbosity=normal"
 
   # Builds every project, including the ones no test job covers (Examples, Experiments, tools), so a change
-  # that breaks one of them fails CI. Shader compilation is skipped, see test-real-slang.
+  # that breaks one of them fails CI. Warnings are errors, so this is also the lint check.
+  # Shader compilation is skipped, see test-real-slang.
   build:
     name: Build solution
     needs: changes
@@ -145,6 +150,14 @@ jobs:
       - name: Build
         if: env.RUN == 'true'
         run: dotnet build rin.sln -p:RinShadeSkipCompile=true --no-restore --nologo
+
+      - uses: ./.github/actions/setup-copy-check
+        if: env.RUN == 'true'
+
+      - name: Check for copied code
+        if: env.RUN == 'true'
+        shell: bash
+        run: bash scripts/check_copies.sh
 
   # What the stub-based jobs cannot do: needs the real Slang from the build-native-slang job.
   test-real-slang:

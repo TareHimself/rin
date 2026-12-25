@@ -19,4 +19,16 @@
         <DepMode Condition="'$(DepMode)' == ''">local_file</DepMode>
     </PropertyGroup>
 
+    <PropertyGroup Label="Checks">
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <!-- A new security advisory, or no network to look for one, must not break an unrelated build. -->
+        <WarningsNotAsErrors>NU1900;NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
+        <!-- Trim and AOT warnings only show when publishing, so the checks never see them. -->
+        <ILLinkTreatWarningsAsErrors>false</ILLinkTreatWarningsAsErrors>
+        <IlcTreatWarningsAsErrors>false</IlcTreatWarningsAsErrors>
+        <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+        <!-- ReferenceTrimmer asking for XML documentation files, which only sharpen its results. -->
+        <NoWarn>$(NoWarn);RT0000</NoWarn>
+    </PropertyGroup>
+
 </Project>

@@ -9,3 +9,324 @@ charset = utf-8
 [*.sln]
 end_of_line = unset
 charset = unset
+
+# Known exceptions: code that broke these rules before the checks existed. Remove lines, do not add them.
+
+[Engine/Rin.Core.Tests/Shared/Math/DeterministicRandomTests.cs]
+dotnet_diagnostic.NUnit2009.severity = none
+
+[Engine/Rin.Core.Tests/Shared/Pooling/RecyclerTests.cs]
+dotnet_diagnostic.NUnit2009.severity = none
+
+[Engine/Rin.Core.Tests/Shared/Threading/TripleBufferTests.cs]
+dotnet_diagnostic.S1144.severity = none
+
+[Engine/Rin.Core.Tests/Views/Composite/SlotSnapshotTests.cs]
+dotnet_diagnostic.NUnit2009.severity = none
+
+[Engine/Rin.Core.Tests/Views/TestDoubles.cs]
+dotnet_diagnostic.CS0067.severity = none
+
+[Engine/Rin.Core/Audio/Effects/ParameterSlots.cs]
+dotnet_diagnostic.S1144.severity = none
+
+[Engine/Rin.Core/Graphics/BindlessData.cs]
+dotnet_diagnostic.S1144.severity = none
+
+[Engine/Rin.Core/Graphics/HostImage.cs]
+dotnet_diagnostic.CA1823.severity = none
+dotnet_diagnostic.IDE0052.severity = none
+dotnet_diagnostic.S1144.severity = none
+dotnet_diagnostic.S3776.severity = none
+
+[Engine/Rin.Core/Shared/Curves/Curve.cs]
+dotnet_diagnostic.S3776.severity = none
+
+[Engine/Rin.Core/Views/Composite/CompositeView.cs]
+dotnet_diagnostic.S134.severity = none
+dotnet_diagnostic.S3776.severity = none
+
+[Engine/Rin.Core/Views/Content/TextInputBoxView.cs]
+dotnet_diagnostic.S3776.severity = none
+
+[Engine/Rin.Core/Views/Font/CodePoint.cs]
+dotnet_diagnostic.IDE0052.severity = none
+dotnet_diagnostic.S4487.severity = none
+
+[Engine/Rin.Core/Views/Font/HarfBuzzFontManager.cs]
+dotnet_diagnostic.CA1823.severity = none
+dotnet_diagnostic.S107.severity = none
+dotnet_diagnostic.S1144.severity = none
+dotnet_diagnostic.S134.severity = none
+dotnet_diagnostic.S3776.severity = none
+
+[Engine/Rin.Core/Views/Font/HarfBuzzNative.cs]
+dotnet_diagnostic.S107.severity = none
+
+[Engine/Rin.Core/Views/Graphics/CommandList.cs]
+dotnet_diagnostic.IDE0052.severity = none
+dotnet_diagnostic.S4487.severity = none
+
+[Engine/Rin.Core/Views/Graphics/Quads/QuadExtensions.cs]
+dotnet_diagnostic.S107.severity = none
+
+[Engine/Rin.Core/Views/Graphics/Shaders/QuadBatchShader.cs]
+dotnet_diagnostic.S138.severity = none
+
+[Engine/Rin.Core/Views/Layouts/FlexLayout.cs]
+dotnet_diagnostic.S138.severity = none
+dotnet_diagnostic.S3776.severity = none
+
+[Engine/Rin.Core/Views/View.cs]
+dotnet_diagnostic.S3776.severity = none
+
+[Engine/Rin.GLTF/GltfMeshImporter.cs]
+dotnet_diagnostic.S138.severity = none
+
+[Engine/Rin.Graphics.Null/NullGraphicsModule.cs]
+dotnet_diagnostic.CS0067.severity = none
+
+[Engine/Rin.Graphics.Null/NullWindow.cs]
+dotnet_diagnostic.CS0067.severity = none
+
+[Engine/Rin.Graphics.Vulkan.Tests/Windows/RinWindowTests.cs]
+dotnet_diagnostic.CS8602.severity = none
+
+[Engine/Rin.Graphics.Vulkan/Graph/BarrierPass.cs]
+dotnet_diagnostic.S134.severity = none
+dotnet_diagnostic.S3776.severity = none
+
+[Engine/Rin.Graphics.Vulkan/Graph/GraphBuilder.cs]
+dotnet_diagnostic.S134.severity = none
+dotnet_diagnostic.S3776.severity = none
+
+[Engine/Rin.Graphics.Vulkan/Native.cs]
+dotnet_diagnostic.S107.severity = none
+
+[Engine/Rin.Graphics.Vulkan/Shaders/Compiled/CompiledGraphicsShader.cs]
+dotnet_diagnostic.IDE0052.severity = none
+dotnet_diagnostic.S134.severity = none
+dotnet_diagnostic.S138.severity = none
+dotnet_diagnostic.S3776.severity = none
+dotnet_diagnostic.S4487.severity = none
+
+[Engine/Rin.Graphics.Vulkan/Shaders/Compiled/CompiledShaderManager.cs]
+dotnet_diagnostic.S134.severity = none
+dotnet_diagnostic.S138.severity = none
+dotnet_diagnostic.S3776.severity = none
+
+[Engine/Rin.Graphics.Vulkan/VulkanExtensions.cs]
+dotnet_diagnostic.S138.severity = none
+
+[Engine/Rin.Graphics.Vulkan/VulkanGraphicsModule.Resources.cs]
+dotnet_diagnostic.CS8618.severity = none
+dotnet_diagnostic.S3776.severity = none
+
+[Engine/Rin.Graphics.Vulkan/VulkanGraphicsModule.cs]
+dotnet_diagnostic.S4487.severity = none
+
+[Engine/Rin.Graphics.Vulkan/Windows/RinWindow.cs]
+dotnet_diagnostic.CS0067.severity = none
+dotnet_diagnostic.S138.severity = none
+
+[Engine/Rin.SourceGenerators/AudioEffectGenerator.cs]
+dotnet_diagnostic.S134.severity = none
+dotnet_diagnostic.S138.severity = none
+dotnet_diagnostic.S3776.severity = none
+
+[Engine/Rin.SourceGenerators/GraphicsShaderGenerator.cs]
+dotnet_diagnostic.S138.severity = none
+dotnet_diagnostic.S3776.severity = none
+
+[Engine/Rin.SourceGenerators/ProviderResolvedGenerator.cs]
+dotnet_diagnostic.S3776.severity = none
+
+[Engine/Rin.World.Tests/Ecs/ComponentSchemaTests.cs]
+dotnet_diagnostic.S1144.severity = none
+
+[Engine/Rin.World.Tests/Ecs/EntityTableTests.cs]
+dotnet_diagnostic.NUnit2009.severity = none
+
+[Engine/Rin.World.Tests/Graphics/MaterialIdentityTests.cs]
+dotnet_diagnostic.NUnit2009.severity = none
+
+[Engine/Rin.World.Tests/Physics/ColliderShapeTests.cs]
+dotnet_diagnostic.NUnit2009.severity = none
+
+[Engine/Rin.World.Tests/Tasks/GameTaskSchedulerTests.cs]
+dotnet_diagnostic.NUnit2009.severity = none
+
+[Engine/Rin.World.Tests/TestDoubles.cs]
+dotnet_diagnostic.CS0649.severity = none
+
+[Engine/Rin.World.Tests/WorldArchetypeTests.cs]
+dotnet_diagnostic.NUnit2009.severity = none
+
+[Engine/Rin.World/Ecs/ComponentInfo.cs]
+dotnet_diagnostic.S107.severity = none
+
+[Engine/Rin.World/Graphics/Default/Shaders/EnvironmentLighting.cs]
+dotnet_diagnostic.S134.severity = none
+dotnet_diagnostic.S3776.severity = none
+
+[Engine/Rin.World/Graphics/ImageBasedLighting/Panorama.cs]
+dotnet_diagnostic.S134.severity = none
+
+[Engine/Rin.World/Graphics/ImageBasedLighting/SphericalHarmonics9.cs]
+dotnet_diagnostic.S1144.severity = none
+
+[Engine/Rin.World/Physics/Bepu/BepuPhysicsSystem.cs]
+dotnet_diagnostic.IDE0052.severity = none
+dotnet_diagnostic.S4487.severity = none
+
+[Engine/Rin.World/Physics/IPhysicsSystem.cs]
+dotnet_diagnostic.S107.severity = none
+
+[Engine/Rin.World/Physics/PhysicsFeatureQueryExtensions.cs]
+dotnet_diagnostic.S107.severity = none
+
+[Engine/Rin.World/Physics/PhysicsPull.cs]
+dotnet_diagnostic.S3776.severity = none
+
+[Engine/Rin.World/Physics/PhysicsQueryExtensions.cs]
+dotnet_diagnostic.S107.severity = none
+
+[Engine/Rin.World/WorldContent.cs]
+dotnet_diagnostic.CA2255.severity = none
+
+[Examples/Common/Views/AsyncFileImageView.cs]
+dotnet_diagnostic.CA1823.severity = none
+dotnet_diagnostic.CS0414.severity = none
+dotnet_diagnostic.IDE0051.severity = none
+dotnet_diagnostic.IDE0052.severity = none
+dotnet_diagnostic.S1144.severity = none
+dotnet_diagnostic.S4487.severity = none
+
+[Examples/Common/Views/AsyncWebImageView.cs]
+dotnet_diagnostic.CS4014.severity = none
+
+[Examples/Common/Views/FpsView.cs]
+dotnet_diagnostic.CA1823.severity = none
+dotnet_diagnostic.IDE0052.severity = none
+dotnet_diagnostic.S1144.severity = none
+
+[Examples/Examples.Tests/AudioPlayer/Library/AlbumInfoTests.cs]
+dotnet_diagnostic.S107.severity = none
+
+[Examples/Examples.Tests/TestDoubles.cs]
+dotnet_diagnostic.CS0649.severity = none
+
+[Examples/Examples/AssetViewer/AssetViewerExample.cs]
+dotnet_diagnostic.CS4014.severity = none
+
+[Examples/Examples/AudioEffects/Effects/BloomEffect.cs]
+dotnet_diagnostic.S3776.severity = none
+
+[Examples/Examples/AudioEffects/Effects/ParametricEq.cs]
+dotnet_diagnostic.S107.severity = none
+
+[Examples/Examples/AudioEffects/Effects/StressTestEffect.cs]
+dotnet_diagnostic.S3776.severity = none
+
+[Examples/Examples/AudioPlayer/Library/CoverPalette.cs]
+dotnet_diagnostic.S3776.severity = none
+
+[Examples/Examples/AudioPlayer/Views/RadialSpectrumCommand.cs]
+dotnet_diagnostic.S107.severity = none
+
+[Examples/Examples/Editor/Views/ToolButton.cs]
+dotnet_diagnostic.S3776.severity = none
+
+[Examples/Examples/RenderGraphOverlay/Layout/LayerOrdering.cs]
+dotnet_diagnostic.S134.severity = none
+
+[Examples/Examples/RenderGraphOverlay/Views/GraphCanvasView.cs]
+dotnet_diagnostic.CS0108.severity = none
+
+[Examples/Examples/SceneTest/SceneTestExample.cs]
+dotnet_diagnostic.CS9107.severity = none
+dotnet_diagnostic.S3776.severity = none
+
+[Examples/Examples/Sponza/TestViewport.cs]
+dotnet_diagnostic.CS8509.severity = none
+dotnet_diagnostic.S3776.severity = none
+
+[Experiments/experiment.Slug/Rendering/ShapeBandPacker.cs]
+dotnet_diagnostic.S107.severity = none
+
+[Experiments/experiment.Slug/Shaders/SlugShader.cs]
+dotnet_diagnostic.S107.severity = none
+dotnet_diagnostic.S3776.severity = none
+
+[Experiments/experiments.Docking/Demo/DockTreeSmokeTest.cs]
+dotnet_diagnostic.S3776.severity = none
+
+[Experiments/experiments.Docking/Model/DockTree.cs]
+dotnet_diagnostic.S134.severity = none
+dotnet_diagnostic.S3776.severity = none
+
+[Shade/Rin.Shade.Cli/Program.cs]
+dotnet_diagnostic.S3776.severity = none
+
+[Shade/Rin.Shade.MSBuild/CompileRinShadeShaders.cs]
+dotnet_diagnostic.S3776.severity = none
+
+[Shade/Rin.Shade.SourceGenerator/ShaderDescriptorSourceGenerator.cs]
+dotnet_diagnostic.S138.severity = none
+dotnet_diagnostic.S3776.severity = none
+
+[Shade/Rin.Shade.Tests/Fixtures/ControlFlowFixtureShader.cs]
+dotnet_diagnostic.S1144.severity = none
+
+[Shade/Rin.Shade.Tests/Fixtures/CorrectnessFixtureShader.cs]
+dotnet_diagnostic.S1144.severity = none
+
+[Shade/Rin.Shade.Tests/TestBuffer.cs]
+dotnet_diagnostic.S1144.severity = none
+
+[Shade/Rin.Shade.Transpiler/BodyLowering.cs]
+dotnet_diagnostic.S134.severity = none
+dotnet_diagnostic.S138.severity = none
+dotnet_diagnostic.S3776.severity = none
+
+[Shade/Rin.Shade.Transpiler/Diagnostics.cs]
+dotnet_diagnostic.RS1032.severity = none
+
+[Shade/Rin.Shade.Transpiler/FunctionCollector.cs]
+dotnet_diagnostic.S134.severity = none
+dotnet_diagnostic.S3776.severity = none
+
+[Shade/Rin.Shade.Transpiler/FunctionLowering.cs]
+dotnet_diagnostic.S107.severity = none
+
+[Shade/Rin.Shade.Transpiler/MethodSource.cs]
+dotnet_diagnostic.S134.severity = none
+dotnet_diagnostic.S3776.severity = none
+
+[Shade/Rin.Shade.Transpiler/ShadeEmitter.cs]
+dotnet_diagnostic.S3776.severity = none
+
+[Shade/Rin.Shade.Transpiler/ShaderLowering.cs]
+dotnet_diagnostic.CS8621.severity = none
+dotnet_diagnostic.CS8714.severity = none
+dotnet_diagnostic.S138.severity = none
+dotnet_diagnostic.S3776.severity = none
+
+[Shade/Rin.Shade.Transpiler/TypeGraph.cs]
+dotnet_diagnostic.S3776.severity = none
+
+[Shade/Rin.Shade.Transpiler/UnionLayout.cs]
+dotnet_diagnostic.S3776.severity = none
+
+[Slang/Rin.Slang.Cli/Program.cs]
+dotnet_diagnostic.S138.severity = none
+dotnet_diagnostic.S3776.severity = none
+
+[Slang/Rin.Slang.Compiler/ShaderCompiler.cs]
+dotnet_diagnostic.S134.severity = none
+
+[Slang/Rin.Slang.Discovery/ShaderReferenceScanner.cs]
+dotnet_diagnostic.S3776.severity = none
+
+[native/Fakes/Rin.Graphics.Vulkan.Native.Fake/NativeFake.cs]
+dotnet_diagnostic.S107.severity = none

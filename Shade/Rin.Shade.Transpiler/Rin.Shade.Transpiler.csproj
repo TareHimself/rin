@@ -10,7 +10,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\Rin.Shade\Rin.Shade.csproj"/>
+        <ProjectReference Include="..\Rin.Shade\Rin.Shade.csproj" TreatAsUsed="true"/>
     </ItemGroup>
 
 </Project>

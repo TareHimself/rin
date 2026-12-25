@@ -6,4 +6,4 @@ Smoke test for `FontIconView`: loads the Font Awesome 6 Free solid font through 
 dotnet run --project Experiments/experiment.FontIcon/experiment.FontIcon.csproj
 ```
 
-References: Rin.Core, Rin.Graphics.Vulkan, Rin.Audio.Miniaudio, Examples.Common.
+References: Rin.Core, Rin.Graphics.Vulkan, Examples.Common.
