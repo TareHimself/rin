@@ -6,4 +6,4 @@ GPU stencil-and-cover path filling through a `CanvasView`: a concave star to che
 dotnet run --project Experiments/experiment.StencilAndCover/experiment.StencilAndCover.csproj
 ```
 
-References: Rin.Core, Rin.Graphics.Vulkan, Rin.Audio.Miniaudio, Rin.Shade, Rin.SourceGenerators, Examples.Common.
+References: Rin.Core, Rin.Graphics.Vulkan, Rin.Shade, Rin.SourceGenerators, Examples.Common.

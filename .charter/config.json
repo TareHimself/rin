@@ -1,0 +1,322 @@
+{
+  "commands": {
+    "build": "dotnet build rin.sln --nologo -v q",
+    "types": "dotnet build rin.sln --nologo -v q",
+    "lint": "dotnet build rin.sln --nologo -v q",
+    "unused": "dotnet build rin.sln --nologo -v q",
+    "size": "bash scripts/check_copies.sh",
+    "test": "bash scripts/run_all_tests.sh",
+    "story": "bash scripts/run_one_test.sh {file} {name}"
+  },
+  "folders": [
+    {
+      "path": "Shade/Rin.Shade.SourceGenerator",
+      "holds": "shader descriptors",
+      "mayImport": [],
+      "names": [
+        "Rin.Shade.SourceGenerator"
+      ]
+    },
+    {
+      "path": "Engine/Rin.SourceGenerators",
+      "holds": "source generators for the engine",
+      "mayImport": [],
+      "names": [
+        "Rin.SourceGenerators"
+      ]
+    },
+    {
+      "path": "Shade/Rin.Shade.Transpiler",
+      "holds": "C# to Slang",
+      "mayImport": [
+        "Shade/Rin.Shade"
+      ],
+      "names": [
+        "Rin.Shade.Transpiler"
+      ]
+    },
+    {
+      "path": "Engine/Rin.Graphics.Vulkan",
+      "holds": "the Vulkan backend",
+      "mayImport": [
+        "Engine/Rin.Core",
+        "Shade/Rin.Shade",
+        "Slang/Rin.Slang"
+      ],
+      "names": [
+        "Rin.Graphics.Vulkan"
+      ]
+    },
+    {
+      "path": "Engine/Rin.Audio.Miniaudio",
+      "holds": "the Miniaudio backend",
+      "mayImport": [
+        "Engine/Rin.Core"
+      ],
+      "names": [
+        "Rin.Audio.Miniaudio"
+      ]
+    },
+    {
+      "path": "Slang/Rin.Slang.Discovery",
+      "holds": "finds shaders in a compilation",
+      "mayImport": [],
+      "names": [
+        "Rin.Slang.Discovery"
+      ]
+    },
+    {
+      "path": "Experiments/experiments.Docking",
+      "holds": "docking prototype, also used by the demo app",
+      "mayImport": [
+        "Engine/Rin.Core",
+        "Examples/Common"
+      ],
+      "names": [
+        "experiments.Docking"
+      ]
+    },
+    {
+      "path": "Slang/Rin.Slang.Compiler",
+      "holds": "wrapper around native Slang",
+      "mayImport": [
+        "Slang/Rin.Slang"
+      ],
+      "names": [
+        "Rin.Slang.Compiler"
+      ]
+    },
+    {
+      "path": "Engine/Rin.Graphics.Null",
+      "holds": "graphics backend that does nothing",
+      "mayImport": [
+        "Engine/Rin.Core",
+        "Shade/Rin.Shade"
+      ],
+      "names": [
+        "Rin.Graphics.Null"
+      ]
+    },
+    {
+      "path": "Shade/Rin.Shade.MSBuild",
+      "holds": "the shader build task",
+      "mayImport": [
+        "Shade/Rin.Shade.Transpiler",
+        "Slang/Rin.Slang",
+        "Slang/Rin.Slang.Compiler"
+      ],
+      "names": [
+        "Rin.Shade.MSBuild"
+      ]
+    },
+    {
+      "path": "Examples/Common",
+      "holds": "startup and views shared by the demos",
+      "mayImport": [
+        "Engine/Rin.Core",
+        "Engine/Rin.Graphics.Vulkan",
+        "Engine/Rin.Audio.Miniaudio"
+      ],
+      "names": [
+        "Examples.Common"
+      ]
+    },
+    {
+      "path": "Engine/Rin.Audio.Null",
+      "holds": "audio backend that does nothing",
+      "mayImport": [
+        "Engine/Rin.Core"
+      ],
+      "names": [
+        "Rin.Audio.Null"
+      ]
+    },
+    {
+      "path": "Shade/Samples",
+      "holds": "shader samples used by tests",
+      "mayImport": [
+        "Shade/Rin.Shade"
+      ],
+      "names": [
+        "SampleGame",
+        "SampleStdlib",
+        "SampleWorld"
+      ]
+    },
+    {
+      "path": "Engine/Rin.World",
+      "holds": "the ECS world, physics and render features",
+      "mayImport": [
+        "Engine/Rin.Core",
+        "Shade/Rin.Shade"
+      ],
+      "names": [
+        "Rin.World"
+      ]
+    },
+    {
+      "path": "Shade/Rin.Shade",
+      "holds": "what shader code is written with",
+      "mayImport": [],
+      "names": [
+        "Rin.Shade"
+      ]
+    },
+    {
+      "path": "Slang/Rin.Slang",
+      "holds": "shader package format and reflection",
+      "mayImport": [],
+      "names": [
+        "Rin.Slang"
+      ]
+    },
+    {
+      "path": "Engine/Rin.Core",
+      "holds": "interfaces, views, shared types. No backend",
+      "mayImport": [
+        "Shade/Rin.Shade"
+      ],
+      "names": [
+        "Rin.Core"
+      ]
+    },
+    {
+      "path": "Engine/Rin.GLTF",
+      "holds": "glTF import",
+      "mayImport": [
+        "Engine/Rin.Core",
+        "Engine/Rin.World"
+      ],
+      "names": [
+        "Rin.GLTF"
+      ]
+    },
+    {
+      "path": "Examples/Examples",
+      "holds": "the demo app",
+      "mayImport": [
+        "Engine/Rin.Core",
+        "Engine/Rin.World",
+        "Engine/Rin.GLTF",
+        "Engine/Rin.Graphics.Vulkan",
+        "Engine/Rin.Graphics.Null",
+        "Engine/Rin.Audio.Null",
+        "Shade/Rin.Shade",
+        "Examples/Common",
+        "Experiments/experiments.Docking"
+      ],
+      "names": [
+        "Examples"
+      ]
+    },
+    {
+      "path": "Engine/Rin.World.AotSmoke",
+      "holds": "NativeAOT smoke check",
+      "mayImport": [
+        "Engine/Rin.World"
+      ],
+      "names": []
+    },
+    {
+      "path": "Engine/Rin.World.Benchmarks",
+      "holds": "ECS benchmarks",
+      "mayImport": [
+        "Engine/Rin.Core",
+        "Engine/Rin.World"
+      ],
+      "names": []
+    },
+    {
+      "path": "Shade/Rin.Shade.Cli",
+      "holds": "the rin-shade tool",
+      "mayImport": [
+        "Shade/Rin.Shade",
+        "Shade/Rin.Shade.Transpiler"
+      ],
+      "names": []
+    },
+    {
+      "path": "Slang/Rin.Slang.Cli",
+      "holds": "the Slang command line tool",
+      "mayImport": [
+        "Slang/Rin.Slang",
+        "Slang/Rin.Slang.Compiler",
+        "Slang/Rin.Slang.Discovery"
+      ],
+      "names": []
+    },
+    {
+      "path": "Experiments",
+      "holds": "prototypes",
+      "mayImport": [
+        "Engine/Rin.Core",
+        "Shade/Rin.Shade",
+        "Examples/Common"
+      ],
+      "names": []
+    },
+    {
+      "path": "Tools",
+      "holds": "the Blender add-on and the schema writer",
+      "mayImport": [],
+      "names": []
+    },
+    {
+      "path": "native",
+      "holds": "C++ modules and their test fakes",
+      "mayImport": [],
+      "names": []
+    },
+    {
+      "path": "scripts",
+      "holds": "build and CI helpers",
+      "mayImport": [],
+      "names": []
+    },
+    {
+      "path": "Engine/TestSupport",
+      "holds": "helpers shared by test projects",
+      "mayImport": [],
+      "names": []
+    }
+  ],
+  "importsCheckedBy": "build",
+  "limits": {
+    "complexity": "lint",
+    "nesting": "lint",
+    "functionLength": "lint",
+    "fileLength": "lint",
+    "arguments": "lint",
+    "fields": {
+      "missing": "no C# analyzer counts the fields of a type with methods"
+    },
+    "copies": "size"
+  },
+  "testPaths": [
+    "Engine/Rin.Audio.Miniaudio.Tests",
+    "Engine/Rin.Core.Tests",
+    "Engine/Rin.GLTF.Tests",
+    "Engine/Rin.Graphics.Vulkan.Tests",
+    "Engine/Rin.SourceGenerators.Tests",
+    "Engine/Rin.World.Tests",
+    "Shade/Rin.Shade.Tests",
+    "Shade/Rin.Shade.CpuTests",
+    "Slang/Rin.Slang.Tests",
+    "Slang/Rin.Slang.Compiler.Tests",
+    "Examples/Examples.Tests",
+    "Tools/Rin.Checks.Tests"
+  ],
+  "protected": [
+    "AGENTS.md",
+    "Shade/AGENTS.md",
+    ".editorconfig",
+    ".globalconfig",
+    ".jscpd-baseline.json",
+    "Shade/Rin.Shade.Tests/Emitter/Snapshots"
+  ],
+  "smallChange": {
+    "files": 5,
+    "lines": 150
+  },
+  "timeoutSeconds": 900
+}

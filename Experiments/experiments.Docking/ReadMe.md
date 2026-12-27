@@ -9,4 +9,4 @@ dotnet run --project Experiments/experiments.Docking/experiments.Docking.csproj 
 
 `test` runs the `DockTree` smoke test without opening a window and exits with its result code.
 
-References: Rin.Core, Rin.Graphics.Vulkan, Rin.Audio.Miniaudio, Examples.Common.
+References: Rin.Core, Rin.Graphics.Vulkan, Examples.Common.

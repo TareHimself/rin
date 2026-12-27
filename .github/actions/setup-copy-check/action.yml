@@ -1,0 +1,9 @@
+name: Setup the copy check
+description: Installs pnpm and jscpd, which scripts/check_copies.sh runs.
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v6
+
+    - run: pnpm install --frozen-lockfile
+      shell: bash

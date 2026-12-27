@@ -13,7 +13,6 @@
         <ProjectReference Include="$(ExamplesDir)Common\Examples.Common.csproj"/>
         <ProjectReference Include="$(EngineDir)Rin.Core\Rin.Core.csproj" />
         <ProjectReference Include="$(EngineDir)Rin.Graphics.Vulkan\Rin.Graphics.Vulkan.csproj" />
-        <ProjectReference Include="$(EngineDir)Rin.Audio.Miniaudio\Rin.Audio.Miniaudio.csproj" />
     </ItemGroup>
 
 </Project>
